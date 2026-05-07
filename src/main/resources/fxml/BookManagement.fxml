@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox prefHeight="630.0" prefWidth="760.0" spacing="20.0" stylesheets="@../css/styles.css" styleClass="root" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.library.controller.BookController">
+    <padding>
+        <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
+    </padding>
+    
+    <VBox spacing="5.0">
+        <Label text="Book Inventory">
+            <font>
+                <Font name="System Bold" size="24.0" />
+            </font>
+        </Label>
+        <Label text="Manage your entire library catalog from here." styleClass="text-muted" />
+    </VBox>
+    
+    <VBox styleClass="card" spacing="15.0">
+        <HBox spacing="15.0">
+            <VBox HBox.hgrow="ALWAYS" spacing="5.0">
+                <Label text="Book Title" styleClass="text-muted" style="-fx-font-size: 12px;" />
+                <TextField fx:id="titleField" promptText="e.g. Clean Code" />
+            </VBox>
+            <VBox HBox.hgrow="ALWAYS" spacing="5.0">
+                <Label text="Author" styleClass="text-muted" style="-fx-font-size: 12px;" />
+                <TextField fx:id="authorField" promptText="e.g. Robert C. Martin" />
+            </VBox>
+            <VBox spacing="5.0">
+                <Label text="Qty" styleClass="text-muted" style="-fx-font-size: 12px;" />
+                <TextField fx:id="quantityField" prefWidth="80.0" promptText="10" />
+            </VBox>
+        </HBox>
+        <HBox spacing="10.0" alignment="CENTER_LEFT">
+            <Button mnemonicParsing="false" onAction="#addBook" styleClass="btn-success" text="➕ Add Book" />
+            <Button mnemonicParsing="false" onAction="#updateBook" styleClass="btn-warning" text="✏ Update" />
+            <Button mnemonicParsing="false" onAction="#deleteBook" styleClass="btn-danger" text="🗑 Delete" />
+        </HBox>
+    </VBox>
+    
+    <TableView fx:id="bookTable" prefHeight="400.0" prefWidth="700.0" VBox.vgrow="ALWAYS" styleClass="table-view">
+      <columns>
+          <TableColumn fx:id="colId" prefWidth="60.0" text="ID" />
+          <TableColumn fx:id="colTitle" prefWidth="250.0" text="Book Title" />
+          <TableColumn fx:id="colAuthor" prefWidth="200.0" text="Author" />
+          <TableColumn fx:id="colQuantity" prefWidth="90.0" text="Total Qty" />
+          <TableColumn fx:id="colAvailable" prefWidth="90.0" text="Available" />
+      </columns>
+    </TableView>
+</VBox>
